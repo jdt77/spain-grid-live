@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La Red — Spain's electricity grid, live, as a strategy game</title>
+  <meta name="description" content="Spain's power system live from Red Eléctrica's REData API, drawn as a power-plant strategy game: demand, generation mix, plants, trade routes, prices and CO2.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="canonical" href="https://jdt77.github.io/spain-grid-live/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jdt77.github.io/spain-grid-live/">
+  <meta property="og:title" content="La Red: Spain's electricity grid, live">
+  <meta property="og:description" content="Spain's power system live from Red Eléctrica, drawn as a power-plant strategy game: demand, generation mix, plants, trade routes, prices and CO2.">
+  <meta property="og:image" content="https://jdt77.github.io/spain-grid-live/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23182434'/%3E%3Cpath d='M36 10 L20 36 H31 L27 54 L44 27 H33 Z' fill='%23f2d16b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="La Red: Spain's grid, live"><span class="brand-emblem" aria-hidden="true"></span><span class="brand-text">La Red</span></div>
+    <div id="yields" class="yields" aria-label="National figures"></div>
+    <div class="spacer"></div>
+    <button id="replay" class="replay" hidden title="Back to live (N)"></button>
+    <div id="turn" class="turn" aria-live="off"></div>
+    <div class="tb-buttons">
+      <button id="btn-help" class="btn btn-icon" aria-label="Keyboard and mouse help" title="Help (?)">?</button>
+      <button id="btn-about" class="btn" title="What every number means and where it comes from (I)">📜 <span>About &amp; sources</span></button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="Hex map of Spain with power plants, trade routes and regional lenses"></canvas>
+
+  <aside id="council" class="panel side-left" role="region" aria-label="Advisors and today's mix">
+    <div class="pane-head"><span class="crest" aria-hidden="true">⚜</span><h2>Grid Council</h2><span id="council-day" class="p-badge"></span></div>
+    <div id="mix-block" class="mix-block"></div>
+    <ul id="advice" class="advice" aria-live="polite"></ul>
+    <div id="feed" class="feed small muted"></div>
+  </aside>
+
+  <aside id="ledger" class="panel side-right" role="region" aria-label="Charts">
+    <div class="pane-head"><span class="crest" aria-hidden="true">📈</span><h2>Ledger</h2><span id="ledger-day" class="p-badge"></span></div>
+    <section class="card" id="card-demand">
+      <div class="card-head"><h3>Demand <span class="muted" id="demand-sub"></span></h3><button class="tbl-toggle" data-for="demand" aria-pressed="false" title="Show as a table">⊞ Table</button></div>
+      <div class="chart-legend" id="demand-legend"></div>
+      <div class="chart" id="chart-demand"></div>
+    </section>
+    <section class="card" id="card-price">
+      <div class="card-head"><h3>Prices <span class="muted" id="price-sub">€/MWh</span></h3><button class="tbl-toggle" data-for="price" aria-pressed="false" title="Show as a table">⊞ Table</button></div>
+      <div class="chart-legend" id="price-legend"></div>
+      <div class="chart" id="chart-price"></div>
+    </section>
+    <section class="card" id="card-trade">
+      <div class="card-head"><h3>Trade &amp; storage <span class="muted" id="trade-sub">scheduled, day average</span></h3></div>
+      <div id="trade-rows"></div>
+    </section>
+    <section class="card" id="card-mix">
+      <div class="card-head"><h3>Generation, last 8 days <span class="muted">GWh/day</span></h3><button class="tbl-toggle" data-for="mix" aria-pressed="false" title="Show as a table">⊞ Table</button></div>
+      <div class="chart" id="chart-mix"></div>
+      <div class="chart-legend" id="mix-legend"></div>
+      <p class="small muted card-note" id="mix-note"></p>
+    </section>
+  </aside>
+
+  <aside id="detail" class="panel side-right detail" hidden role="region" aria-label="Details"></aside>
+
+  <div id="dock-area">
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Lens legend"></div>
+    <div id="dock" class="panel dock" role="toolbar" aria-label="Map layers, lenses and day">
+      <div class="dock-group" id="dock-layers"></div>
+      <div class="dock-sep"></div>
+      <div class="dock-group" id="dock-lenses"></div>
+      <div class="dock-sep"></div>
+      <div class="dock-group days" id="dock-days" aria-label="Day"></div>
+    </div>
+  </div>
+
+  <nav id="mobile-tabs" class="panel" aria-label="Panels">
+    <button data-tab="map" aria-pressed="true">🗺️<span>Map</span></button>
+    <button data-tab="council" aria-pressed="false">⚜<span>Council</span></button>
+    <button data-tab="ledger" aria-pressed="false">📈<span>Ledger</span></button>
+  </nav>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="about" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="About and sources">
+      <button class="close icon-btn" data-close aria-label="Close">✕</button>
+      <nav id="about-nav" aria-label="About pages"></nav>
+      <article id="about-body"></article>
+    </div>
+  </div>
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <footer id="attrib" class="attrib">Fuente: <a href="https://www.ree.es/es/datos" target="_blank" rel="noopener">Red Eléctrica (REData)</a> · plants © Wikidata (CC0)</footer>
+  <div id="loading">Raising the grid…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

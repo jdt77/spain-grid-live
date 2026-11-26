@@ -1,0 +1,176 @@
+{
+ "links": [
+  {
+   "id": "fr-w",
+   "border": "francia",
+   "name": "Hernani – Argia (Gipuzkoa)",
+   "a": [
+    4911.9,
+    657.1
+   ],
+   "b": [
+    5184.5,
+    540.1
+   ]
+  },
+  {
+   "id": "fr-c",
+   "border": "francia",
+   "name": "Biescas – Pragnères (Aragón)",
+   "a": [
+    5604.7,
+    989.1
+   ],
+   "b": [
+    5699.8,
+    801.9
+   ]
+  },
+  {
+   "id": "fr-e",
+   "border": "francia",
+   "name": "Santa Llogaia – Baixàs (HVDC, Girona)",
+   "a": [
+    6939.7,
+    1139.4
+   ],
+   "b": [
+    6864.4,
+    832.8
+   ]
+  },
+  {
+   "id": "pt-n",
+   "border": "portugal",
+   "name": "Cartelle – Lindoso (Galicia)",
+   "a": [
+    2452.4,
+    1210.7
+   ],
+   "b": [
+    2288.8,
+    1413.5
+   ]
+  },
+  {
+   "id": "pt-d",
+   "border": "portugal",
+   "name": "Aldeadávila – Lagoaça (Duero)",
+   "a": [
+    2968.2,
+    1766.6
+   ],
+   "b": [
+    2790.6,
+    1815.4
+   ]
+  },
+  {
+   "id": "pt-t",
+   "border": "portugal",
+   "name": "Cedillo – Falagueira (Tajo)",
+   "a": [
+    2587.0,
+    2618.1
+   ],
+   "b": [
+    2410.5,
+    2726.5
+   ]
+  },
+  {
+   "id": "pt-s",
+   "border": "portugal",
+   "name": "Puebla de Guzmán – Tavira (Andalucía)",
+   "a": [
+    2645.7,
+    3765.9
+   ],
+   "b": [
+    2437.3,
+    3979.1
+   ]
+  },
+  {
+   "id": "ma",
+   "border": "marruecos",
+   "name": "Tarifa – Fardioua (submarine)",
+   "a": [
+    3342.1,
+    4662.3
+   ],
+   "b": [
+    3368.4,
+    4891.3
+   ]
+  },
+  {
+   "id": "ad",
+   "border": "andorra",
+   "name": "Adrall – Andorra",
+   "a": [
+    6300.2,
+    1124.4
+   ],
+   "b": [
+    6355.5,
+    1010.0
+   ]
+  },
+  {
+   "id": "bal",
+   "border": "baleares",
+   "name": "Morvedre – Santa Ponsa (submarine HVDC)",
+   "a": [
+    5685.1,
+    2631.2
+   ],
+   "b": [
+    6829.9,
+    2650.0
+   ]
+  }
+ ],
+ "borders": {
+  "francia": {
+   "name": "France",
+   "hub": [
+    5700.4,
+    301.0
+   ],
+   "color": "#4f7fd6"
+  },
+  "portugal": {
+   "name": "Portugal",
+   "hub": [
+    2208.9,
+    2104.4
+   ],
+   "color": "#3fae6a"
+  },
+  "marruecos": {
+   "name": "Morocco",
+   "hub": [
+    3477.4,
+    5099.7
+   ],
+   "color": "#d65a4f"
+  },
+  "andorra": {
+   "name": "Andorra",
+   "hub": [
+    6436.3,
+    849.4
+   ],
+   "color": "#b27ad6"
+  },
+  "baleares": {
+   "name": "Balearic link",
+   "hub": [
+    6343.6,
+    2940.6
+   ],
+   "color": "#d6b04f"
+  }
+ }
+}
